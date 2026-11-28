@@ -37,5 +37,20 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy to EC2') {
+            steps {
+                sh '''
+                    docker stop kanban-container || true
+                    docker rm kanban-container || true
+
+                    docker run -d \
+                        --name kanban-container \
+                        --restart unless-stopped \
+                        -p 80:80 \
+                        prashanthiramamoorthy/kanban-app:latest
+                '''
+            }
+        }
     }
 }
